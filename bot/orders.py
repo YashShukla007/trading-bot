@@ -86,20 +86,38 @@ def place_order(order: dict, client: BinanceFuturesTestnetClient = None) -> dict
             "error": str(exc),
         }
 
-    result = {
-        "success": True,
-        "request": params,
-        "orderId": response.get("orderId"),
-        "status": response.get("status"),
-        "symbol": response.get("symbol"),
-        "side": response.get("side"),
-        "type": response.get("type"),
-        "executedQty": response.get("executedQty"),
-        "avgPrice": response.get("avgPrice"),
-        "origQty": response.get("origQty"),
-        "price": response.get("price"),
-        "raw": response,
-    }
+    is_algo_response = "algoId" in response
+
+    if is_algo_response:
+        result = {
+            "success": True,
+            "request": params,
+            "orderId": response.get("algoId"),
+            "status": response.get("algoStatus"),
+            "symbol": response.get("symbol"),
+            "side": response.get("side"),
+            "type": response.get("orderType"),
+            "executedQty": "0.0000",
+            "avgPrice": None,
+            "origQty": response.get("quantity"),
+            "price": response.get("price"),
+            "raw": response,
+        }
+    else:
+        result = {
+            "success": True,
+            "request": params,
+            "orderId": response.get("orderId"),
+            "status": response.get("status"),
+            "symbol": response.get("symbol"),
+            "side": response.get("side"),
+            "type": response.get("type"),
+            "executedQty": response.get("executedQty"),
+            "avgPrice": response.get("avgPrice"),
+            "origQty": response.get("origQty"),
+            "price": response.get("price"),
+            "raw": response,
+        }
     logger.info(
         "Order placed successfully: orderId=%s status=%s executedQty=%s",
         result["orderId"],
