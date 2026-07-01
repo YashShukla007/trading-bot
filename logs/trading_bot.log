@@ -1,0 +1,13 @@
+2026-07-01 16:15:41 | DEBUG    | trading_bot | Initialized Binance client against https://demo-fapi.binance.com
+2026-07-01 16:15:41 | DEBUG    | trading_bot | Pinging Futures Testnet and fetching server time
+2026-07-01 16:15:42 | INFO     | trading_bot | Connected. Server time: 1782902743264
+2026-07-01 16:17:03 | DEBUG    | trading_bot | Initialized Binance client against https://demo-fapi.binance.com
+2026-07-01 16:17:03 | INFO     | trading_bot | Placing BUY MARKET order: 0.01 BTCUSDT @ MARKET
+2026-07-01 16:17:03 | DEBUG    | trading_bot | Submitting order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'quantity': 0.01, 'type': 'MARKET'}
+2026-07-01 16:17:04 | DEBUG    | trading_bot | Raw order response: {'orderId': 18217117879, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'x-Cb7ytekJb620ccaf89c0fb006b4bb2', 'price': '0.00', 'origQty': '0.0100', 'executedQty': '0.0000', 'cumQty': '0.0000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1782902825320}
+2026-07-01 16:17:04 | INFO     | trading_bot | Order placed successfully: orderId=18217117879 status=NEW executedQty=0.0000
+2026-07-01 16:17:38 | DEBUG    | trading_bot | Initialized Binance client against https://demo-fapi.binance.com
+2026-07-01 16:17:38 | INFO     | trading_bot | Placing SELL LIMIT order: 0.01 BTCUSDT @ 150000.0
+2026-07-01 16:17:38 | DEBUG    | trading_bot | Submitting order request: {'symbol': 'BTCUSDT', 'side': 'SELL', 'quantity': 0.01, 'type': 'LIMIT', 'price': 150000.0, 'timeInForce': 'GTC'}
+2026-07-01 16:17:39 | DEBUG    | trading_bot | Raw order response: {'orderId': 18217227751, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'x-Cb7ytekJ22ceb6f45d41fdb505c1d6', 'price': '150000.00', 'origQty': '0.0100', 'executedQty': '0.0000', 'cumQty': '0.0000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'SELL', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1782902860557}
+2026-07-01 16:17:39 | INFO     | trading_bot | Order placed successfully: orderId=18217227751 status=NEW executedQty=0.0000
