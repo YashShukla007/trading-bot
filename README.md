@@ -49,26 +49,26 @@ regular Binance account. No KYC is required to use Demo Trading.
 This project talks to the current Futures Demo Trading REST endpoint,
 `https://demo-fapi.binance.com`, which is what these keys are scoped to.
 
-### 2. Install dependencies
+### 3. Install dependencies
 ```bash
 python -m venv venv
 source venv/bin/activate       # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### 3. Configure credentials
+### 4. Configure credentials
 ```bash
 cp .env.example .env
 ```
-Then edit `.env` and paste your testnet API key/secret:
+Then edit `.env` and paste your Demo Trading API key/secret:
 ```
-BINANCE_API_KEY=your_testnet_api_key_here
-BINANCE_API_SECRET=your_testnet_api_secret_here
+BINANCE_API_KEY=your_demo_api_key_here
+BINANCE_API_SECRET=your_demo_api_secret_here
 ```
 Credentials are loaded automatically via `python-dotenv` when `cli.py` runs.
 They are **never** hardcoded or logged.
 
-### 4. Sanity-check your connection
+### 5. Sanity-check your connection
 ```bash
 python cli.py --ping
 ```
@@ -101,6 +101,17 @@ All requests, raw API responses, and errors are also written to
 `logs/trading_bot.log` (rotates at 2MB, keeps 5 backups), so every run leaves
 an audit trail without cluttering the console.
 
+## Bonus Feature: Stop-Limit Orders
+
+This project implements **Stop-Limit** as its bonus order type.
+
+Binance Futures routes STOP orders through a separate **Algo Order** system,
+which returns a differently-shaped response than MARKET/LIMIT orders
+(`algoId`/`algoStatus`/`triggerPrice` instead of `orderId`/`status`/`stopPrice`).
+`orders.py` detects and normalizes both response shapes so the CLI output and
+logs stay consistent regardless of order type — see `place_order()` in
+`bot/orders.py` for the detection logic (`is_algo_response`).
+
 ## CLI Reference
 
 | Flag           | Required          | Notes                                  |
@@ -130,6 +141,9 @@ with a clear error message.
   standard default for this order type.
 - **STOP_LIMIT (bonus)** is implemented as Binance Futures' native `STOP`
   order type, which requires both a trigger `stopPrice` and a limit `price`.
+  Its API response uses Binance's Algo Order shape (`algoId`/`algoStatus`)
+  rather than the standard order shape — this is normalized in `orders.py`
+  so the CLI/log output looks the same as MARKET/LIMIT orders.
 - Quantity/price precision (lot size, tick size) is **not locally rounded** to
   each symbol's exchange filters — Binance's testnet API will reject
   orders that violate `LOT_SIZE`/`PRICE_FILTER`, and that rejection is
